@@ -140,6 +140,21 @@ if __name__ == '__main__':
         sys.exit('Stopped.')
     except StartupError as exc:
         sys.exit(str(exc))
+    except psycopg.OperationalError as exc:
+        msg = str(exc).lower()
+        if any(t in msg for t in ('certificate', 'ssl', 'tls')):
+            reason = 'TLS certificate or handshake failed'
+        elif any(t in msg for t in ('password', 'authentication', 'scram', 'sasl')):
+            reason = 'Database authentication failed'
+        elif 'tenant' in msg or 'user not found' in msg:
+            reason = 'Pooler user or project not found'
+        elif 'too many' in msg or 'circuit breaker' in msg:
+            reason = 'Pooler connection limit or lockout'
+        elif any(t in msg for t in ('timeout', 'timed out', 'network', 'refused', 'unreachable')):
+            reason = 'Network or pooler availability failed'
+        else:
+            reason = 'Unclassified database connection error'
+        sys.exit('Supabase startup check: ' + reason)
     except Exception as exc:
         # No exception detail containing a database DSN, token, password or internal file path.
         sys.exit('Hosted startup failed. Check configuration and permissions. ' + type(exc).__name__)
