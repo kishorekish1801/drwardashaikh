@@ -697,14 +697,29 @@ details.post:not([open]) summary{height:100%;grid-template-rows:auto 1fr auto}
 .shot .float{padding:var(--inset)}
 .fg>*{align-self:start}
 footer{padding-block:clamp(44px,5vw,68px) 36px}
-@supports(grid-template-rows:subgrid){
-@media(min-width:901px){
-.card,.bookcard{display:grid;grid-template-rows:subgrid;row-gap:0}
-.card{grid-row:span 5}.bookcard{grid-row:span 6}
-.card .body,.bookcard .in{display:grid;grid-template-rows:subgrid;row-gap:12px}
-.card .body{grid-row:span 4}.bookcard .in{grid-row:span 5}
-.card .foot,.bookcard .price{margin-top:0}
-}}
+
+.cards,.lib{
+    align-items:stretch;
+}
+.card,.bookcard{
+    display:flex;
+    flex-direction:column;
+    grid-row:auto;
+    min-width:0;
+}
+.card .body,.bookcard .in{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    min-width:0;
+    gap:12px;
+}
+.card .vis,.bookcard .bimg{
+    flex-shrink:0;
+}
+.card .foot,.bookcard .price{
+    margin-top:auto;
+}
 @media(min-width:941px) and (max-width:1100px){.hd .tools{display:flex}}
 @media(min-width:1101px) and (max-width:1220px){nav.main a.nl{padding-inline:8px;font-size:.86rem}.hd .wrap{gap:8px}.hd .logo{gap:10px}.hd .logo b{font-size:1.37rem}nav.main .btn{padding-inline:12px}}
 @media(min-width:1001px){.ccards{grid-template-columns:repeat(4,minmax(0,1fr))}.cc{padding:18px}.cc #mail{font-size:clamp(.78rem,1.16vw,.96rem)}}
