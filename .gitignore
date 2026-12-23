@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.clinic-auth
+.env*
+private/
+*.pdf
+*.sqlite3*
+*.zip
+*.crt

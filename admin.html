@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Clinic desk · Dr. Warda Shaikh</title><link rel="stylesheet" href="/admin/static/admin.css"><script defer src="/admin/static/admin.js?v=4"></script></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg id="i-logo" viewBox="0 0 48 48"><path d="M15 7c-5 0-8.5 3.5-8.5 8.5 0 4 1.7 6.5 2.7 11.5 1 5 2 12.5 5.300 12.500 2.800 0 2.800-7.500 7-7.500s4.200 7.500 7 7.500c3.300 0 4.300-7.500 5.300-12.500 1-5 2.700-7.500 2.700-11.500C41.500 10.500 38 7 33 7c-3.200 0-5 1.500-9 1.500S18.200 7 15 7Z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M3 31c4 9 20 12 36 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div>Dr. Warda Shaikh<small>Personal Dental Care</small></div></div>
+<div class="tools"><button id="lang">اردو</button><button id="theme" aria-label="Toggle theme">◐</button><button id="logout" data-t="Sign out" hidden>Sign out</button></div>
+</div></header>
+<main class="wrap">
+<section id="login" hidden>
+<div class="access"><span class="k" data-t="Private access">Private access</span><h1 data-t="Clinic sign in">Clinic sign in</h1><p data-t="Manage your appointment calendar and patient reviews."></p>
+<form id="sign" method="post">
+<input hidden autocomplete="username" value="clinic" name="username">
+<label for="password" data-t="Clinic password"></label><input id="password" required type="password" autocomplete="current-password" maxlength="128">
+<button class="primary" data-t="Sign in"></button>
+</form><p id="error" role="alert"></p>
+<a href="/" data-t="Back to website"></a></div>
+</section>
+<section id="desk" hidden>
+<div class="head"><div><div class="k" id="today"></div><h1 data-t="Clinic dashboard"></h1></div><div class="tools"><a href="/" target="_blank" rel="noopener" data-t="View website"></a><button id="refresh" data-t="Refresh"></button></div></div>
+<div id="metrics"></div>
+<nav><button id="visits" data-t="Appointments"></button><button id="reviews" data-t="Reviews"></button><button id="reports" data-t="History"></button><button id="payments" data-t="Payments"></button><button id="orders" data-t="Book orders"></button></nav>
+<p id="paymentWarning" role="status" hidden></p><div role="status" id="status"></div>
+<section id="schedule">
+<div class="sectionTitle"><h2 data-t="Appointment calendar"></h2><small data-t="Pakistan time · PKT"></small></div>
+<div id="dates"></div>
+<div class="filters"><input type="search" id="search" aria-label="Booking reference"><select id="filter" aria-label="Status"></select></div>
+<p id="hint"></p><div class="rows" id="rows"></div>
+</section>
+<section id="bookOrders" hidden>
+<div class="sectionTitle"><h2 data-t="Book orders"></h2><small data-t="Pakistan time · PKT"></small></div>
+<div class="filters"><input type="search" id="orderQuery" autocomplete="off" aria-label="Buyer or reference"><select id="orderType" aria-label="Order status"></select></div>
+<p id="bookStats"></p><div id="orderRows" class="rows"></div></section>
+<section id="ledger"  hidden>
+<div class="sectionTitle"><h2 data-t="Payment records"></h2><small data-t="Pakistan time · PKT"></small></div>
+<p data-t="Verify each full payment first. No money moves here. The date filter applies to totals and activity."></p>
+<div class="filters"><input id="paySearch" type="search" maxlength="70" autocomplete="off" aria-label="Booking reference"><select id="payPeriod" aria-label="Period"></select></div>
+<div id="cash" aria-live="polite"></div>
+<div class="sectionTitle"><h2 data-t="Confirmed bookings"></h2></div>
+<div id="payList" class="rows"></div>
+<div class="sectionTitle"><h2 data-t="Activity by entry date"></h2></div>
+<div id="events" class="rows"></div>
+</section>
+<section id="report" hidden>
+<div class="sectionTitle"><h2 data-t="Confirmed bookings"></h2><select id="period" aria-label="Period"></select></div>
+<div class="filters"><input type="search" id="lookup" autocomplete="off" maxlength="16" aria-label="Booking reference"><select id="kind" aria-label="Appointment type"></select></div>
+<div id="totals" aria-live="polite"></div>
+<p id="feeNote" data-t="These are scheduled fees. See Payments for recorded receipts."></p>
+<div class="sectionTitle"><h2 data-t="Booking details"></h2><small data-t="Pakistan time · PKT"></small></div>
+<div class="rows" id="pastRows"></div>
+</section>
+<section id="moderate" hidden>
+<div class="sectionTitle"><h2 data-t="Patient reviews"></h2><select id="visibility" aria-label="Review status"></select></div>
+<p data-t="Check for names, contact details and medical information before publishing."></p><div id="comments" class="rows"></div>
+</section>
+<div class="bottom"><small id="sync"></small><small id="expires"></small></div>
+</section>
+</main>
+<dialog id="ask"><form method="dialog"><h2 id="question"></h2><p id="summary"></p><label id="extra" hidden><span id="extraLabel"></span><input id="extraValue" autocomplete="off"></label><div class="tools"><button value="no" formnovalidate data-t="Go back" autofocus></button><button id="yes" value="yes" class="primary"></button></div></form></dialog>
+</body></html>
