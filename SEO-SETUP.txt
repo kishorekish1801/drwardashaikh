@@ -1,0 +1,108 @@
+DR WARDA SHAIKH — LOCAL SEO AND SEARCH LAUNCH
+=============================================
+
+INSTALL
+This patch supersedes the earlier Render startup patch. Extract it into
+~/Desktop/drwarda-clean (source folder containing server.py and index.html).
+It replaces server.py and serve_cloud.py with SEO-enabled versions of the
+previous files and adds seo.py and seo_pages.py. The original index.html,
+patient appointment flow, eBook content, payment ledger and database
+schema are not replaced. The SEO module adds two links in the footer and
+extends the existing Urdu translation script with an updated CSP hash.
+There are no PDFs, login records, API keys, tracking scripts or passwords
+in this update. No new Python packages or SQL migrations are necessary.
+
+PUBLIC SEARCH PAGES
+/                     — Dentist and clinic in Hyderabad, Sindh, Pakistan
+/dental-services       — English treatment information and booking links
+/dental-books          — English BDS/dental educational resources
+/ur/dental-services    — Urdu equivalent of the services page
+/ur/dental-books       — Urdu equivalent of the books page
+
+Each page has its own title and description, visible information,
+canonical URL (on the public domain), and social title/description.
+The four additional pages link to their equivalent language pages with
+hreflang annotations. The main site retains its existing language switch.
+The original eBook catalogue and protected reader remain separate.
+The homepage includes JSON-LD Dentist structured data (clinic name,
+public telephone, public email, location, opening hours and public
+social links). No fake rating, reviews or coordinates were added.
+
+IMPORTANT LAUNCH SWITCH
+By default, indexing is DISABLED on localhost, staging and Render.
+Only enable it when the final public HTTPS domain is ready and the
+clinic approves its public information. In Render Environment, use:
+  ADMIN_ORIGIN   = https://YOUR-ACTUAL-DOMAIN
+  SEO_INDEXING   = 1
+Use the real canonical HTTPS origin with no path or trailing slash.
+Do not literally paste YOUR-ACTUAL-DOMAIN. If using a www hostname,
+redirect the alternate hostname at the hosting/DNS layer.
+Do not enable SEO_INDEXING on a private staging preview.
+
+After app restart, verify:
+  https://YOUR-ACTUAL-DOMAIN/robots.txt
+  https://YOUR-ACTUAL-DOMAIN/sitemap.xml
+The sitemap should list exactly the five public URLs. All other FastAPI
+responses (including admin login/API/protected eBook images) get a
+noindex, nofollow header. Private content still requires authorization;
+robots.txt and indexing headers do not provide any security. No secret
+or PDF is included in metadata or in the sitemap.
+
+GOOGLE SEARCH CONSOLE (free)
+1. Open https://search.google.com/search-console/
+2. Add the final website as a Domain property.
+3. Verify ownership using Google's DNS TXT record at the domain provider.
+4. In Sitemaps, submit sitemap.xml for the live canonical site.
+5. Use URL Inspection on the homepage and the two English landing pages.
+   Request indexing after confirming that the live test succeeds.
+6. Monitor indexing, clicks, impressions, search queries and average
+   positions. Also test the Urdu pages and mobile rendering.
+Structured-data check: https://search.google.com/test/rich-results
+
+GOOGLE BUSINESS PROFILE (free, subject to eligibility and verification)
+Open https://www.google.com/business/
+Have Dr. Warda claim the existing eligible profile or create one
+with the clinic's real public name. Do not create a duplicate.
+Confirm the real physical address, telephone, business category, hours,
+website URL and an accurate map pin with the clinic before publishing.
+Add genuine clinic photos with permission. Invite real patient reviews
+without incentives or selectively soliciting only positive reviews.
+Reply professionally without revealing patient or medical details.
+Keep details consistent on the website, Business Profile and public
+professional/social listings.
+
+SEARCH PRIORITIES
+Local appointments: dentist in Hyderabad Pakistan; dentist Sadar
+Hyderabad Sindh; dental clinic Hyderabad; teeth cleaning Hyderabad
+Pakistan; braces in Hyderabad Pakistan; clear aligners Hyderabad Sindh;
+root canal and wisdom tooth consultations in Hyderabad Pakistan.
+Education: BDS notes Pakistan; dental books Pakistan; dental diseases
+eBook; oral hygiene guide; dental clinic management book.
+Urdu: حیدرآباد میں ڈینٹسٹ، دانتوں کا علاج، دانتوں کی صفائی، بی ڈی ایس نوٹس
+
+These are target topics, not measured search-volume or rank claims.
+Do not stuff keywords into the page or business name. No claim that this
+clinic is the best or first-ranked was added. Search ranking depends on
+the query, competition, relevance, proximity, authority and many other
+factors. Google indexing/ranking cannot be guaranteed. Grow actual
+useful content and trustworthy references over time.
+
+BEFORE ACCEPTING CUSTOMERS
+Confirm clinic hours and offered treatments, BDS/registration details,
+public address and phone with the doctor. Confirm the clinic has the
+necessary permissions for images. Review educational copy for accuracy.
+Verify production payment flow, privacy, admin sign-in and booking
+availability. NayaPay confirmation is still manual; this is not a bank
+webhook integration. A free hosting instance can sleep, so monitor
+availability and response times before live use.
+
+VALIDATION
+Isolated FastAPI SEO checks: public metadata, canonical host safety,
+sitemap routes, noindex on restricted routes and staging, language links,
+HEAD requests and content security policy script hashes.
+Chromium desktop/mobile checks: 1440/390/320 pixel viewports; four
+public pages; switched homepage to Urdu and followed the localized
+links; stored dark theme; no JS or CSP errors.
+Actual Google Search Console, Google Business Profile and published
+domain are not configured by this code. Those steps require the final
+domain and the clinic's authorized accounts.

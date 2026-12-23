@@ -1,0 +1,71 @@
+DR WARDA SHAIKH — HOSTED STAGING STARTUP
+
+This small patch is for ~/Desktop/drwarda-clean, after the successful
+cloud_books.py test. It contains source and instructions only. It does
+not contain any private PDFs, passwords, database connection strings
+with passwords, API tokens, or clinic login records.
+
+1. Extract the patch into the clean project folder.
+2. Keep cloud_books.py from the successful storage test in the same
+   folder as serve_cloud.py and server.py.
+3. Commit only source files. The original Azure repository still has
+   paid PDFs in its old history. Keep it private and do not reuse that
+   history. Use a new, empty private GitHub repository for staging.
+   Do not commit PDFs, .clinic-auth, .env files, or database exports.
+
+RENDER WEB SERVICE (after connecting the new repository)
+Runtime: Python
+Build command: pip install -r requirements.txt
+Start command: python serve_cloud.py
+Health check path: /health
+Single instance, single worker. Initial free deployment is only for
+staging, not a promise of always-on service.
+
+Settings > Environment: enter secret values directly in Render.
+WARDA_DB_PASSWORD                  Existing restricted warda_backend password
+WARDA_SUPABASE_PUBLISHABLE_KEY      Same publishable key used in cloud_books.py
+WARDA_STORAGE_PASSWORD             Dedicated +storage reader account password
+WARDA_ADMIN_HASH                   96 hex characters from the clinic login record
+
+The last value is sensitive too. To copy the existing Ubuntu login record
+locally (NOT into chat, source code, or Git), run:
+python -c "from pathlib import Path; p=Path.home()/'Desktop/drwardashaikh/.clinic-auth'; b=p.read_bytes(); assert len(b)==48; print(b.hex())"
+Paste output directly into the Render environment setting.
+
+Add the secret file supabase-ca.crt in Render using the CA certificate
+already downloaded from Supabase. Default server path:
+/etc/secrets/supabase-ca.crt
+Alternatively configure WARDA_CA_FILE to a securely mounted CA file.
+
+Render supplies RENDER, RENDER_EXTERNAL_URL and PORT automatically.
+ADMIN_ORIGIN defaults to RENDER_EXTERNAL_URL. If using a custom domain
+later, set ADMIN_ORIGIN to the exact canonical HTTPS origin, and redirect
+alternate hostnames at the hosting layer. Never disable TLS verification.
+
+The server downloads and integrity-checks the three private PDFs into
+a private temporary cache before serving any request. It uses the
+restricted database role and checks RLS and permissions before startup.
+It never serves filesystem directories or original PDFs.
+The cache is removed on normal shutdown and recreated on restart.
+No migration or payment approval is performed at startup.
+
+Test the deployed site and admin login over HTTPS before accepting
+customers. The current book checkout requires manual NayaPay receipt
+verification by the clinic before unlocking the watermarked reader.
+It is not automatic bank/payment confirmation. Screenshots and browser
+image extraction cannot be made impossible on a web site. Purchases
+currently use a browser cookie, not a cross-device customer account.
+Hosted admin sessions are in memory and reset with each restart.
+Forwarded client IPs are not trusted: rate limits can group customers
+behind a shared proxy. Verify and tune this before a public launch.
+
+Validation: full app tested locally against isolated PostgreSQL with
+fixture books, simulated Render HTTPS edge, admin sign-in, payment
+approval, locked reader, approved JPEG access, denied raw PDF access,
+health check and private-cache cleanup. The local PostgreSQL test
+build lacked TLS, so its transport was mocked only for this test.
+The launcher itself always requires verified database TLS.
+Live Render startup and gateway behavior still need testing.
+
+SEO: Read SEO-SETUP.txt. Keep SEO_INDEXING unset until the actual
+public HTTPS domain is ready. Set SEO_INDEXING=1 only at launch.

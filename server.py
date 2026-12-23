@@ -17,9 +17,8 @@ app.include_router(admin_routes)
 recent=deque()
 lock=threading.Lock()
 
-@app.get('/')
-def home():
-    return FileResponse(base/'index.html',headers={'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'})
+import seo
+seo.install(app)
 
 @app.get('/api/reviews')
 def feed():

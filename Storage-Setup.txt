@@ -1,0 +1,21 @@
+1. Create a private Supabase Storage bucket called clinic-books in web-drwarda.
+   Keep Public bucket OFF. Upload ceo.pdf, hygiene.pdf and diseases.pdf from
+   ~/Desktop/drwardashaikh/private. The expected names and hashes are fixed to
+   the three supplied originals. Nothing should be publicly accessible.
+2. Set up one dedicated Supabase Authentication user solely for backend reading.
+   Use a unique email controlled by the clinic and a strong separate password.
+   Auto-confirm the user from the dashboard. Retain the user UID. No shared
+   service-role key is needed. Do not add any public bucket or anonymous policies.
+3. The SQL policy must restrict SELECT to that exact UID and the three file
+   names. Do not run broad authenticated or anonymous read policies. Once the
+   dedicated user is created, request the UID-specific SQL. Do not share passwords.
+4. Once the policy is configured, run python cloud_books.py from the virtual
+   environment. The check asks for a publishable key and the restricted user login.
+   It validates the public URLs are rejected, downloads all three through the
+   authenticated endpoint, validates file hashes and removes temporary copies.
+   This is a standalone storage test. The existing website continues using its
+   local private files until the cloud startup script is installed.
+5. Hosting will keep the restricted credentials in server-only environment secrets.
+   The server will use this same loader at launch and will render a single
+   watermarked page after verifying a paid order. No access tokens or PDF URLs
+   go to browsers. On a restart the private cache will be restored from Supabase.
