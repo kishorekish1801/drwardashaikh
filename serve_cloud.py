@@ -1,6 +1,7 @@
 """Hosted FastAPI launch for the existing clinic project (single Render instance)."""
 import os
 import re
+import ssl
 import sys
 import tempfile
 from pathlib import Path
@@ -120,13 +121,35 @@ def main():
     record_hex = required('WARDA_ADMIN_HASH')
     if not re.fullmatch(r'[0-9a-fA-F]{96}', record_hex):
         raise StartupError('WARDA_ADMIN_HASH must contain the 48-byte clinic login record in hex.')
-    public = make_conninfo(host=HOST, port=5432, dbname='postgres', user=USER, sslmode='verify-full',
-                           sslrootcert=str(ca), connect_timeout=12)
-    private = make_conninfo(public, password=required('WARDA_DB_PASSWORD'))
+    db_password = required('WARDA_DB_PASSWORD')
     key = required('WARDA_SUPABASE_PUBLISHABLE_KEY')
     reader_password = required('WARDA_STORAGE_PASSWORD')
     port = int(os.environ.get('PORT', '10000'))
     with tempfile.TemporaryDirectory(prefix='warda-runtime-') as folder:
+        try:
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            context.load_verify_locations(cafile=str(ca))
+        except (OSError, ssl.SSLError):
+            raise StartupError('Invalid Supabase CA file. Upload the original PEM certificate.') from None
+
+        roots = ssl.create_default_context().get_ca_certs(binary_form=True)
+        if not roots:
+            raise StartupError('System CA trust store is empty.')
+
+        bundle = Path(folder) / 'roots.pem'
+        bundle.write_bytes(
+            ''.join(ssl.DER_cert_to_PEM_cert(r) for r in roots).encode('ascii')
+            + b'\n' + ca.read_bytes()
+        )
+
+        public = make_conninfo(
+            host=HOST, port=5432, dbname='postgres',
+            user=USER, sslmode='verify-full',
+            sslrootcert=str(bundle), connect_timeout=12
+        )
+
+        private = make_conninfo(public, password=db_password)
+        print('CA bundle loaded. Checking Supabase with verified TLS.', flush=True)
         app = prepare_app(Path(folder), origin=origin, admin_record=bytes.fromhex(record_hex),
                           public_dsn=public, private_dsn=private, key=key, reader_password=reader_password)
         print('Clinic service ready. Private files cached for this process.', flush=True)
